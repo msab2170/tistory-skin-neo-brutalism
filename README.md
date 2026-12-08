@@ -14,7 +14,7 @@
   <img src="./preview1600.jpg" alt="Neo-Brutalism Tistory Skin Preview" width="840" />
 </p>
 
-> 실제 적용 화면은 [데모 블로그](https://pichen.tistory.com/)에서 확인하실 수 있습니다.
+> 실제 적용 화면은 2026년 12월 8일 기준까지는 적용되어 있는 (https://pichen.tistory.com/)에서 확인하실 수 있습니다.
 
 ---
 
