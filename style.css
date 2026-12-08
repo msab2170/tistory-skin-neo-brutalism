@@ -1,0 +1,546 @@
+/* =========================================
+   Neo-Brutalism Dev Theme (원본 HTML 유지)
+========================================= */
+
+:root {
+  --bg-color: #f4f1ea;       /* 따뜻한 크림 배경 */
+  --surface: #ffffff;        /* 카드 배경 */
+  --ink: #111111;            /* 테두리 및 텍스트 블랙 */
+  --accent-yellow: #ffe600;  /* 메인 포인트: 네온 옐로우 */
+  --accent-pink: #ff90e8;    /* 서브 포인트: 팝 핑크 */
+  --accent-mint: #7bf1a8;    /* 서브 포인트: 민트 */
+  --accent-blue: #70d6ff;    /* 서브 포인트: 스카이 블루 */
+  --border: 3px solid #111111;
+  --shadow: 6px 6px 0px #111111;
+  --shadow-sm: 4px 4px 0px #111111;
+}
+
+/* 1. 기본 설정 & 도트 그리드 배경 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, system-ui, sans-serif !important;
+  color: var(--ink);
+  background-color: var(--bg-color);
+  background-image: radial-gradient(#111111 1px, transparent 1px);
+  background-size: 24px 24px;
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+ul, li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.clear {
+  clear: both;
+  display: block;
+}
+
+.screen_out {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* 2. 전체 레이아웃 */
+#wrap {
+  display: flex;
+  max-width: 1200px;
+  margin: 48px auto;
+  gap: 32px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* 3. 메인 컨테이너 공통 (두꺼운 테두리 + 하드 섀도우) */
+#sidebar, #content {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+/* --- 4. 좌측 사이드바 --- */
+#sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 28px 20px;
+  height: fit-content;
+}
+
+/* 블로그 타이틀 박스 */
+#sidebar h1 {
+  margin: 0 0 28px 0;
+}
+#sidebar h1 a {
+  display: block;
+  padding: 14px 12px;
+  font-size: 21px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  background: var(--accent-yellow);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+#sidebar h1 a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+/* 사이드바 위젯 카드 */
+.widget {
+  margin-bottom: 24px;
+  background: var(--surface);
+  padding: 16px;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.widget:last-of-type {
+  margin-bottom: 0;
+}
+.widget a {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+  padding: 6px 8px;
+}
+.widget a:hover {
+  background: var(--accent-pink);
+  transform: translateX(4px);
+}
+
+/* 카테고리 위젯 - 하위 카테고리 들여쓰기 & 구분 */
+.widget.category ul li {
+  border-bottom: 2px dashed rgba(17, 17, 17, 0.15);
+}
+.widget.category ul li:last-child {
+  border-bottom: none;
+}
+.widget.category ul li ul {
+  margin-left: 12px !important;
+  padding-left: 10px !important;
+  border-left: 3px solid var(--ink);
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+.widget.category ul li ul li {
+  border-bottom: none;
+}
+.widget.category ul li ul li a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  padding: 4px 8px;
+}
+.widget.category ul li ul li a:hover {
+  background: var(--accent-mint);
+  color: var(--ink);
+}
+
+/* 검색창 (주석 해제 시 사용) */
+.widget.search input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  border-radius: 0;
+  outline: none;
+  font-weight: 600;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.widget.search input:focus {
+  background: var(--accent-yellow);
+}
+
+
+
+/* --- 5. 우측 메인 컨텐츠 --- */
+#content {
+  flex: 1;
+  min-width: 0;
+  padding: 48px;
+}
+#content-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 제목 영역 */
+#head {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--ink);
+}
+
+#head h2 {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.3;
+}
+#head .date, .author,
+.post-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink) !important;
+  margin-top: 16px;
+}
+
+.post-meta span {
+  display: inline;
+  background: var(--accent-blue);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  margin-right: 6px;
+}
+
+
+#head .post-meta {
+  margin-top: 14px !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* --- 6. 글 목록 (List) --- */
+.list {
+  margin-bottom: 50px;
+}
+/* 글 목록 카드 여백도 글자 크기에 맞춰 살짝 컴팩트하게 */
+.list li {
+  padding: 14px 20px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.list li:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px var(--ink);
+  background: var(--accent-yellow);
+}
+.list li a {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  float: left;
+  max-width: 75%;
+  line-height: 1.45;
+}
+.list li .date {
+  float: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 3px;
+}
+.list li .cnt {
+  float: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--accent-pink);
+  border: 2px solid var(--ink);
+  padding: 1px 8px;
+  margin-right: 10px;
+  margin-top: 2px;
+}
+
+.list li .cnt:empty {
+  display: none;
+}
+
+/* --- 7. 포스트 본문 (Article) --- */
+.entry {
+  margin-bottom: 56px;
+}
+.article {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #1a1a1a;
+}
+.article p {
+  margin-bottom: 22px;
+}
+.article h2, .article h3, .article h4 {
+  font-weight: 900;
+  margin-top: 36px;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.article h3 {
+  display: inline-block;
+  background: var(--accent-yellow);
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+}
+.article img {
+  max-width: 100%;
+  height: auto;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  margin: 22px 0;
+}
+.article blockquote {
+  margin: 24px 0;
+  padding: 18px 22px;
+  background: var(--accent-mint);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+.article pre {
+  padding: 18px;
+  background: #18181b;
+  color: #f4f4f5;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+.article code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #f1f5f9;
+  border: 1.5px solid var(--ink);
+  padding: 1px 6px;
+  font-size: 0.9em;
+}
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* 태그 영역 */
+.tag_label {
+  margin-bottom: 24px;
+}
+.tag_label span,
+#body.tag a {
+  display: inline-block;
+  background: var(--accent-mint);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 4px 12px;
+  margin: 0 8px 8px 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+#body.tag a:hover {
+  background: var(--accent-yellow);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+/* 관리자 버튼 */
+.admin {
+  margin-top: 24px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.admin a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  background: var(--bg-color);
+}
+.admin a:hover {
+  background: var(--accent-pink);
+}
+.admin .line {
+  margin: 0 6px;
+}
+
+/* 페이징 */
+#paging {
+  text-align: center;
+  margin: 48px 0;
+}
+#paging a {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 4px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+}
+#paging a:hover,
+#paging a .selected {
+  background: var(--accent-yellow);
+}
+#paging a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+/* --- 8. 하단 최근 글 (#recent-post) & 푸터 (#foot) --- */
+#recent-post {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 3px solid var(--ink);
+}
+#recent-post h4 {
+  margin: 0 0 18px 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+#recent-post h4 a {
+  display: inline-block;
+  background: var(--accent-pink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 4px 12px;
+}
+#recent-post ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+#recent-post li.box {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#recent-post li.box:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--ink);
+  background: var(--accent-yellow);
+}
+#recent-post li.box .thumb img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid var(--ink);
+}
+#recent-post li.box .title {
+  display: block;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+#foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#foot a {
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+#sidebar-toggle {
+  display: none;
+}
+
+/* --- 9. 모바일 반응형 --- */
+@media screen and (max-width: 960px) {
+  #wrap {
+    flex-direction: column;
+    margin: 20px auto;
+    gap: 24px;
+    padding: 0 14px;
+  }
+  #sidebar {
+    width: 100%;
+    padding: 24px 18px;
+  }
+  #content {
+    padding: 28px 20px;
+  }
+  .list li a {
+    float: none;
+    display: block;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+  .list li .date,
+  .list li .cnt {
+    float: none;
+    display: inline-block;
+  }
+}
+
+/* --- 코드블록 & 인라인 코드 가독성 개선 (라이트 톤) --- */
+.article pre {
+  margin: 24px 0;
+  padding: 20px 22px;
+  background: #fafafa !important;
+  color: #111111;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+/* Highlight.js(.hljs) 배경 충돌 방지 */
+.article pre code,
+.article pre code.hljs {
+  display: block;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: 'JetBrains Mono', 'D2Coding', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  white-space: pre;
+  word-break: normal;
+}
+
+/* 문장 속 인라인 코드 (`code`) */
+.article :not(pre) > code {
+  font-family: 'JetBrains Mono', 'D2Coding', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  font-weight: 700;
+  color: #111111;
+  background: #fff3b0;
+  border: 1.5px solid var(--ink);
+  padding: 2px 6px;
+  margin: 0 2px;
+}
+
+/* 코드블록 가로 스크롤바 */
+.article pre::-webkit-scrollbar {
+  height: 8px;
+}
+.article pre::-webkit-scrollbar-track {
+  background: #e5e5e5;
+  border-top: 2px solid var(--ink);
+}
+.article pre::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+

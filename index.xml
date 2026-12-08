@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin>
+  <information>
+    <name>Neo-Brutalism Theme made by moonster with gemini</name>
+    <version>1.0</version>
+    <description>
+      <![CDATA[네오 브루탈리즘 스타일의 블로그 스킨]]>
+    </description>
+    <license>
+      <![CDATA[MIT License]]>
+    </license>
+  </information>
+  <author>
+    <name>moonster</name>
+    <homepage>https://pichen.tistory.com/</homepage>
+    <email></email>
+  </author>
+  <default>
+    <recentEntries>5</recentEntries>
+    <recentComments>5</recentComments>
+    <recentTrackbacks>5</recentTrackbacks>
+    <itemsOnGuestbook>10</itemsOnGuestbook>
+    <tagsInCloud>30</tagsInCloud>
+    <sortInCloud>3</sortInCloud>
+    <expandComment>0</expandComment>
+    <expandTrackback>0</expandTrackback>
+    <lengthOfRecentNotice>25</lengthOfRecentNotice>
+    <lengthOfRecentEntry>27</lengthOfRecentEntry>
+    <lengthOfRecentComment>30</lengthOfRecentComment>
+    <lengthOfRecentTrackback>30</lengthOfRecentTrackback>
+    <lengthOfLink>30</lengthOfLink>
+    <showListOnCategory>1</showListOnCategory>
+    <showListOnArchive>1</showListOnArchive>
+    <showListOnTag>1</showListOnTag>
+    <showListOnAuthor>1</showListOnAuthor>
+    <showListOnSearch>1</showListOnSearch>
+    <showListLock>1</showListLock>
+    <tree>
+      <color>000000</color>
+      <bgColor>ffffff</bgColor>
+      <activeColor>000000</activeColor>
+      <activeBgColor>ffe600</activeBgColor>
+      <labelLength>27</labelLength>
+      <showValue>1</showValue>
+    </tree>
+    <contentWidth>800</contentWidth>
+  </default>
+</skin>
