@@ -2,8 +2,7 @@
 
 두꺼운 블랙 테두리, 하드 드롭 섀도우, 크림색 도트 그리드 배경과 팝한 포인트 컬러가 특징인 **네오 브루탈리즘(Neo-Brutalism) 스타일의 티스토리 블로그 스킨**입니다.
 
-- **데모(Demo):** https://pichen.tistory.com/
-- **제작자:** moonster (with Gemini)
+- **제작자:** moonster (아이디어 위주로 냈고 AI를 이용해 개발해 거의 Gemini가 만들었습니다.)
 - **버전:** 1.0
 - **라이선스:** MIT License
 
